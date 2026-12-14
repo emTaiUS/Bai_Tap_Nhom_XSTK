@@ -91,5 +91,69 @@ PA2_C2 = mean(replicate(n,A2_C2()))
 PC2=mean(replicate(n,C2()))
 
 PA2_DK_C2 =PA2_C2/PC2
-PA2_DK_C2 
+
+
+PA_DK_C = 7/10   # ly thuyet
+sai_so = abs(PA2_DK_C2 - PA_DK_C)
+
+cat("Ly thuyet:", PA_DK_C, "\nMo phong:", PA2_DK_C2, "\nSai so tuyet doi:", sai_so, "\n")
+
+
+
+###2.33
+PhepThu3 = function(){
+  sample(c(rep("D",6),rep("X",4)),size=3,replace=FALSE)
+}
+
+A3_B3= function (){
+  res=PhepThu3()
+  res[1]=="D" & sum(res =="D")==2
+}
+B3= function () {
+  res=PhepThu3()
+  res[1]=="D"
+}
+
+PA3_B3 = mean(replicate(n,A3_B3()))
+PB3=mean(replicate(n,B3()))
+
+PA3_DK_B3 =PA3_B3/PB3
+
+
+PA_DK_B = 5/9   # ly thuyet
+sai_so3 = abs(PA3_DK_B3 - PA_DK_B)
+
+cat("Ly thuyet:", PA_DK_B, "\nMo phong:", PA3_DK_B3, "\nSai so tuyet doi:", sai_so3, "\n")
+
+### 2.34
+PhepThu4 = function(Dong_Xu){
+  if (Dong_Xu ==1 ){
+    sample(c("Xap","Ngua"),5,TRUE,prob=c(0.5,0.5))
+  }else if (Dong_Xu == 2 ){
+    sample(c("Xap","Ngua"),5,TRUE,prob=c(0.6,0.4))
+  }else{
+    sample(c("Xap","Ngua"),5,TRUE,prob=c(0.8,0.2))
+  }
+}
+
+A = function (Xu){
+  res=PhepThu4(Xu)
+  sum(res=="Ngua")==4
+}
+
+P_A1=mean(replicate(n,A(1)))
+P_A2=mean(replicate(n,A(2)))
+P_A3=mean(replicate(n,A(3)))
+
+P_A_total=P_A1+P_A2+P_A3
+P_res=P_A3/P_A_total
+
+P_LT = 128/4789   # ly thuyet
+sai_so4 = abs(P_LT - P_res)
+
+cat("Ly thuyet:", P_LT, "\nMo phong:", P_res, "\nSai so tuyet doi:", sai_so4, "\n")
+
+
+
+
 
