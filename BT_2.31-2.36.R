@@ -154,6 +154,45 @@ sai_so4 = abs(P_LT - P_res)
 cat("Ly thuyet:", P_LT, "\nMo phong:", P_res, "\nSai so tuyet doi:", sai_so4, "\n")
 
 
+###2.35
+#a)
+p = 0.03
+m = 10
+P_LT = 1 - (1 - p)^m
 
 
+##b)
+
+A = function() {
+  hong = runif(m) < p
+  any(hong)
+}
+
+P_mp = mean(replicate(n, A()))
+
+sai_so = abs(P_mp - P_LT)
+
+cat("Ly thuyet:", P_LT, "\nMo phong:", P_mp, "\nSai so tuyet doi:", sai_so, "\n")
+
+#c)
+p = 0.001
+P_LT = 1 - (1 - p)^m
+P_Pois = 1 - exp(-m * p)
+P_mp = mean(rbinom(n, m, p) >= 1)
+
+cat("Ly thuyet:", P_LT, "\nPoisson:", P_Pois, "\nMo phong:", P_mp, "\n")
+
+###2.36
+k = 30     
+m = 365
+n = 1e5
+
+A = function() {
+  ngay_sinh = sample(1:m, k, replace = TRUE)
+  max(table(ngay_sinh)) >= 3
+}
+
+P_mp = mean(replicate(n, A()))
+
+cat("Mo phong P(A):", P_mp, "\n")
 
